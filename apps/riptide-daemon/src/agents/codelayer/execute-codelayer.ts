@@ -22,6 +22,7 @@ import dedent from 'dedent'
 import { Effect, Option } from 'effect'
 import z from 'zod/v4'
 
+import { CONTAINER_CLEANUP_INSTRUCTIONS } from '@/agents/shared/container-cleanup-instructions'
 import { hostModelCatalogSnapshot } from '@/effects/services/host-model-catalog/host-model-catalog.service'
 import { resolveSessionWorkspaceView } from '@/effects/services/task-workspace-context/resolve-session-workspace-view'
 import { Sentry } from '@/instrument'
@@ -259,6 +260,7 @@ export async function executeCodelayer(
 
 			When writing markdown documents or sending messages to the user, mermaid blocks with \`\`\`mermaid will render as diagrams for the user. The UI is themed so do not use custom colors or styles in mermaid diagrams.
 		`,
+		CONTAINER_CLEANUP_INSTRUCTIONS,
 		renderSessionInformation(session, taskRecord),
 	]
 

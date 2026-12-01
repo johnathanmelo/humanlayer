@@ -14,6 +14,7 @@ import { createSkillTaskUrlHook } from '@/agents/claudecode/hooks/skill-task-url
 import { createClaudeTaskDiffCaptureHook } from '@/agents/claudecode/hooks/task-diff-capture-hook'
 import { createWorkflowRoutingHook } from '@/agents/claudecode/hooks/workflow-routing-hook'
 import { createHumanlayerMcpServer } from '@/agents/claudecode/mcp/humanlayer-server'
+import { CONTAINER_CLEANUP_INSTRUCTIONS } from '@/agents/shared/container-cleanup-instructions'
 import { renderContextShardsPromptBlock } from '@/agents/shared/context-shards'
 import type { InterruptStateService } from '@/agents/shared/interrupt-state.service'
 import { Sentry } from '@/instrument'
@@ -86,6 +87,7 @@ function baseSystemPromptAdditions(): string[] {
 
 			When writing markdown documents or sending messages to the user, mermaid blocks with \`\`\`mermaid will render as diagrams for the user. The UI is themed so do not use custom colors or styles in mermaid diagrams.
 		`,
+		CONTAINER_CLEANUP_INSTRUCTIONS,
 	]
 }
 

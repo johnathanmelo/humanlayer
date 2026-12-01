@@ -20,6 +20,7 @@ import dedent from 'dedent'
 import { Cause, Effect, Layer, Schema } from 'effect'
 
 import { DEFAULT_EFFECTIVE_SETTINGS } from '@/agents/claudecode/effective-settings'
+import { CONTAINER_CLEANUP_INSTRUCTIONS } from '@/agents/shared/container-cleanup-instructions'
 import { renderContextShardsPromptBlock } from '@/agents/shared/context-shards'
 import { ensureArtifactSymlink, getArtifactSymlinkPath } from '@/lib/artifact-paths'
 import { ConfiguredRepoContext } from '@/lib/configured-repos/service'
@@ -88,6 +89,7 @@ const BASE_SYSTEM_PROMPT = [
 
 		When writing markdown documents or sending messages to the user, mermaid blocks with \`\`\`mermaid will render as diagrams for the user. The UI is themed so do not use custom colors or styles in mermaid diagrams.
 	`,
+	CONTAINER_CLEANUP_INSTRUCTIONS,
 ]
 
 const artifactDirectoryInstructions = (artifactPath: string): string => dedent`

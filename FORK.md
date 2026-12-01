@@ -111,6 +111,17 @@ Watch these when you pull from `upstream`:
 
   If you rebuild `.env`, add `HUMANLAYER_BIND_HOST=127.0.0.1` again. To check, run
   `ss -ltn` and look for `0.0.0.0` or `*` next to the stack's ports.
+- Agents stop the Docker containers they start. Agents that wrote their own MCP clients started one
+  `crystaldba/postgres-mcp` container per query and never stopped them, until RAM and swap ran out
+  and earlyoom started killing the editor and the browser.
+  - `apps/riptide-daemon/src/agents/shared/container-cleanup-instructions.ts` (new): the rules
+    (`--init`, a unique `--name`, `docker rm -f` on exit, `docker ps` before the final answer,
+    never touch containers the agent did not start).
+  - `effects/services/claude-sessions/prepare-claude-session.ts` (Claude sessions),
+    `effects/services/fold-sessions/fold-session-opener.layer.ts` (Fold sessions and their
+    sub-agents) and `agents/codelayer/execute-codelayer.ts` add them to the system prompt.
+  - `agents/claudecode/bundled-agents.ts` appends them to every `rpi:*` sub-agent prompt, because
+    sub-agents do not get the session's system prompt.
 - `FORK.md`: this file.
 
 ## What is not in git
